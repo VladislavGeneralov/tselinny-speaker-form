@@ -562,6 +562,8 @@
       else if (f === "ticketing" && ORG) { el = $("#ticket_field"); key = "err_org_ticket"; }
       else if (f === "siteCategories") { el = $("#cats_field"); key = "err_org_cats"; }
       else if (f === "eduCategory") el = $("#edu_field");
+      else if (f === "ageLimit") el = fieldOf("age");
+      else if (f === "pricePerSession") el = fieldOf("org_price");
       else if (/^schedule\./.test(f)) { el = $("#dates_field"); key = "err_org_times"; }
       else {
         const m = /^speakers\.(\d+)\.name$/.exec(f);
@@ -729,6 +731,10 @@
     if (!checkedValues("ticket_org").length) mark("ticket_field", "err_org_ticket");
     if (!checkedValues("org_cat").length) mark("cats_field", "err_org_cats");
     if (!checkedValues("org_edu").length) mark("edu_field", "err_required");
+    // Vlad 02.12: age and (ticketed) price are required here, not first at «ЗАПУСТИТЬ В РАБОТУ»
+    const req = id => { const f = $("#" + id).closest(".field"); setErr(f, "err_required"); bad.push(f); };
+    if (!$("#age").value.trim()) req("age");
+    if (checkedValues("ticket_org")[0] === "ticketed" && !$("#org_price").value.trim()) req("org_price");
     if (state.dates.size) {
       const empty = $$("#org_schedule input[data-iso]").filter(i => !i.value.trim());
       empty.forEach(i => i.classList.add("bad"));
